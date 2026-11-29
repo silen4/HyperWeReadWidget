@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">澎湃微信读书卡片</string>
+    <string name="widget_name">微信读书 2×2 卡片</string>
+    <string name="widget_compat_name">微信读书 2×2（兼容微调版）</string>
+    <string name="widget_description">本周阅读统计 + 每日达标打卡 + 右上角听书播放/暂停</string>
+    <string name="widget_header_title">本周阅读</string>
+    <string name="cd_play_pause">播放或暂停听书</string>
+    <string name="need_usage_permission">点此开启使用统计权限</string>
+</resources>

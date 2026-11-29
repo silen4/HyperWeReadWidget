@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_card_stroke">#0D000000</color>
+    <color name="widget_header_label">#717A86</color>
+    <color name="widget_title">#2B3440</color>
+    <color name="widget_subtitle">#9AA3AE</color>
+    <color name="widget_day_label">#A6AEB8</color>
+    <color name="widget_chip_bg">#EEF2F6</color>
+    <color name="widget_accent">#2B96FF</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+
+    <color name="app_bg">#F4F6F9</color>
+    <color name="app_card_bg">#FFFFFF</color>
+    <color name="app_input_bg">#F8FAFC</color>
+    <color name="app_border">#CBD5E1</color>
+</resources>

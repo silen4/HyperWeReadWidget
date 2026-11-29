@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Android 11+ 包可见性：允许查询并拉起微信读书 -->
+    <queries>
+        <package android:name="com.tencent.weread" />
+    </queries>
+
+    <!-- 用于统计本周每日使用微信读书的时长（需用户在系统设置中手动授权） -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HyperWeReadWidget">
+
+        <!-- 小米澎湃OS 小部件版本号 -->
+        <meta-data
+            android:name="miuiWidgetVersion"
+            android:value="2" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 主卡片：声明 miuiWidget 以使用澎湃原生 2×2 尺寸与圆角对齐 -->
+        <receiver
+            android:name=".WeReadWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name">
+
+            <meta-data
+                android:name="miuiWidget"
+                android:value="true" />
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="miui.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.hyperweread.widget.ACTION_PLAY_PAUSE" />
+                <action android:name="com.hyperweread.widget.ACTION_REFRESH" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weread_widget_info" />
+        </receiver>
+
+        <!-- 兼容微调版卡片：带可调顶部下移边距（默认 14dp），用于老桌面或无法显示 miuiWidget 的机型 -->
+        <receiver
+            android:name=".WeReadCompatWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_compat_name">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.hyperweread.widget.ACTION_PLAY_PAUSE" />
+                <action android:name="com.hyperweread.widget.ACTION_REFRESH" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weread_widget_compat_info" />
+        </receiver>
+
+        <!-- 通知使用权监听服务：用于精准统计微信读书听书时长及实时同步播放/暂停按钮 -->
+        <service
+            android:name=".WeReadMediaListenerService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

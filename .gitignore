@@ -1,0 +1,7 @@
+app/signing/debug_key.pem
+app/debug.keystore
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
